@@ -7,7 +7,18 @@ class TaxService {
 
   Future<void> loadSlabs() async {
     final data = await rootBundle.loadString('assets/config/tax_slabs.json');
-    _slabs = List<Map<String, num>>.from(jsonDecode(data) as List);
+    final raw = jsonDecode(data) as List<dynamic>;
+    _slabs = raw.map<Map<String, num>>((e) {
+      final m = Map<String, dynamic>.from(e as Map);
+      return m.map<String, num>((k, v) {
+        if (v is num) return MapEntry(k, v);
+        if (v is String) {
+          final parsed = num.tryParse(v);
+          return MapEntry(k, parsed ?? 0);
+        }
+        return MapEntry(k, 0);
+      });
+    }).toList();
   }
 
   double calculate(double taxableIncome) {
