@@ -20,26 +20,43 @@ class HomeDashboardScreen extends ConsumerWidget {
     return CustomScrollView(
       slivers: [
         SliverAppBar(
-          expandedHeight: 210,
+          expandedHeight: 200,
           pinned: true,
           backgroundColor: AppColors.primary,
           flexibleSpace: FlexibleSpaceBar(
             background: Container(
-              padding: const EdgeInsets.fromLTRB(20, 70, 20, 20),
+              padding: const EdgeInsets.fromLTRB(20, 60, 20, 16),
               decoration: const BoxDecoration(gradient: AppGradients.g1),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: const [
-                  Text('Welcome back', style: TextStyle(color: Colors.white70)),
-                  Row(children: [Icon(Icons.search, color: Colors.white), SizedBox(width: 12), CircleAvatar(child: Icon(Icons.person))]),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  const Text('Welcome back', style: TextStyle(color: Colors.white70)),
+                  Row(children: [
+                    const Icon(Icons.search, color: Colors.white),
+                    const SizedBox(width: 12),
+                    // Replaced with logo asset; include a fallback icon if asset fails to decode
+                    CircleAvatar(
+                      backgroundImage: AssetImage('assets/images/logo.png'),
+                      onBackgroundImageError: (_, __) {},
+                      child: const Icon(Icons.person),
+                    ),
+                  ]),
                 ]),
                 const SizedBox(height: 10),
-                const Text('FinCalc BD Dashboard', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: const Text('FinCalc BD Dashboard', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+                ),
                 const SizedBox(height: 14),
-                Expanded(
+                SizedBox(
+                  height: 44,
                   child: Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(color: Colors.white.withValues(alpha: .12), borderRadius: BorderRadius.circular(18)),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                    decoration: BoxDecoration(color: Colors.white.withValues(alpha: .12), borderRadius: BorderRadius.circular(16)),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
                       _summary('Recent', '${recent.length}'),
                       _summary('Favorite', favorites.isEmpty ? 'None' : favorites.first),
@@ -86,11 +103,27 @@ class HomeDashboardScreen extends ConsumerWidget {
     );
   }
 
-  Widget _summary(String title, String value) => Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(title, style: const TextStyle(color: Colors.white70)),
-        const SizedBox(height: 4),
-        Text(value, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-      ]);
+  Widget _summary(String title, String value) => Column(
+          mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              title,
+              style: const TextStyle(color: Colors.white70, fontSize: 11),
+            ),
+          ),
+          const SizedBox(height: 1),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              value,
+              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+            ),
+          ),
+        ],
+      );
 }
 
 extension on CalculatorModule {
