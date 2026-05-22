@@ -6,7 +6,7 @@ import '../models/calculator_module.dart';
 import '../providers/app_providers.dart';
 import '../utils/modules.dart';
 import '../widgets/dashboard_card.dart';
-import 'calculator_screen.dart';
+import 'calculators/split_calculator_screens.dart';
 import 'history_screen.dart';
 import 'settings_screen.dart';
 
@@ -78,7 +78,7 @@ class HomeDashboardScreen extends ConsumerWidget {
                 return DashboardCard(module: module, child: const SettingsScreen());
               }
               final module = modules[index];
-              return DashboardCard(module: module, child: CalculatorScreen(module: module));
+              return DashboardCard(module: module, child: calculatorScreenForModule(module));
             },
           ),
         )
