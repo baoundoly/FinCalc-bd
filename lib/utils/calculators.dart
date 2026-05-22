@@ -6,8 +6,8 @@ CalculationResult calculateModule(String id, Map<String, double> i, TaxService t
     case 'tax':
       final gross = i['salary']! + i['business']! + i['rent']! + i['other']!;
       final rebate = i['rebate']! + i['insurance']! + i['pf']! + i['dps']!;
-      final taxable = (gross - rebate).clamp(0, double.infinity);
-      final netTax = (taxService.calculate(taxable) - rebate * 0.15).clamp(0, double.infinity);
+  final taxable = (gross - rebate).clamp(0, double.infinity).toDouble();
+  final netTax = (taxService.calculate(taxable) - rebate * 0.15).clamp(0, double.infinity).toDouble();
       return CalculationResult(title: 'Income Tax Summary', values: {
         'Gross Income': gross,
         'Taxable Income': taxable,
@@ -31,7 +31,7 @@ CalculationResult calculateModule(String id, Map<String, double> i, TaxService t
       });
     case 'zakat':
       final assets = i['gold']! + i['silver']! + i['cash']! + i['bank']! + i['business']! + i['investment']!;
-      final eligible = (assets - i['loan']!).clamp(0, double.infinity);
+  final eligible = (assets - i['loan']!).clamp(0, double.infinity).toDouble();
       final zakat = eligible * 0.025;
       return CalculationResult(title: 'Zakat Summary', values: {
         'Total Assets': assets,

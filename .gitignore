@@ -7,4 +7,10 @@ build/
 .metadata
 android/.gradle/
 ios/Pods/
+windows/
+macos/
+linux/
+web/
+android/
+.idea/
 *.iml
