@@ -14,3 +14,11 @@ class AppGradients {
   static const g1 = LinearGradient(colors: [AppColors.primary, AppColors.darkBg]);
   static const g2 = LinearGradient(colors: [AppColors.primary, Color(0xFF0A7F5A)]);
 }
+
+extension AppColorUtils on Color {
+  Color shiftLightness(double amount) {
+    final hsl = HSLColor.fromColor(this);
+    final lightness = (hsl.lightness + amount).clamp(0.0, 1.0);
+    return hsl.withLightness(lightness).toColor();
+  }
+}

@@ -2,10 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class ResultCard extends StatelessWidget {
-  const ResultCard({super.key, required this.title, required this.amount});
+  const ResultCard({
+    super.key,
+    required this.title,
+    required this.amount,
+    this.primaryColor = const Color(0xFF006A4E),
+    this.secondaryColor = const Color(0xFF0F172A),
+  });
 
   final String title;
   final double amount;
+  final Color primaryColor;
+  final Color secondaryColor;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +23,7 @@ class ResultCard extends StatelessWidget {
       builder: (context, value, child) => Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [Color(0xFF006A4E), Color(0xFF0F172A)]),
+          gradient: LinearGradient(colors: [primaryColor, secondaryColor]),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

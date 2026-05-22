@@ -19,6 +19,24 @@ void main() {
 
   test('Zakat calculation uses 2.5 percent', () {
     final result = calculateModule('zakat', {
+      'goldWeight': 4,
+      'goldPrice': 12500,
+      'silverWeight': 10,
+      'silverPrice': 165,
+      'cash': 30000,
+      'bank': 40000,
+      'business': 10000,
+      'investment': 5000,
+      'loan': 10000,
+      'inclusive': 0,
+    }, taxService);
+    expect(result.values['Gold Asset Value']!.toStringAsFixed(2), '50000.00');
+    expect(result.values['Silver Asset Value']!.toStringAsFixed(2), '1650.00');
+    expect(result.values['Zakat Payable']!.toStringAsFixed(2), '3166.25');
+  });
+
+  test('Zakat supports direct asset amounts for backward compatibility', () {
+    final result = calculateModule('zakat', {
       'gold': 50000,
       'silver': 20000,
       'cash': 30000,
@@ -28,6 +46,7 @@ void main() {
       'loan': 10000,
       'inclusive': 0,
     }, taxService);
+    expect(result.values['Gold Asset Value']!.toStringAsFixed(2), '50000.00');
     expect(result.values['Zakat Payable']!.toStringAsFixed(2), '3625.00');
   });
 }

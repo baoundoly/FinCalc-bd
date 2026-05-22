@@ -30,10 +30,14 @@ CalculationResult calculateModule(String id, Map<String, double> i, TaxService t
         'Final Payable': total - deduction,
       });
     case 'zakat':
-      final assets = i['gold']! + i['silver']! + i['cash']! + i['bank']! + i['business']! + i['investment']!;
-  final eligible = (assets - i['loan']!).clamp(0, double.infinity).toDouble();
+      final goldAsset = i.containsKey('goldWeight') ? (i['goldWeight']! * i['goldPrice']!) : (i['gold'] ?? 0);
+      final silverAsset = i.containsKey('silverWeight') ? (i['silverWeight']! * i['silverPrice']!) : (i['silver'] ?? 0);
+      final assets = goldAsset + silverAsset + i['cash']! + i['bank']! + i['business']! + i['investment']!;
+      final eligible = (assets - i['loan']!).clamp(0, double.infinity).toDouble();
       final zakat = eligible * 0.025;
       return CalculationResult(title: 'Zakat Summary', values: {
+        'Gold Asset Value': goldAsset,
+        'Silver Asset Value': silverAsset,
         'Total Assets': assets,
         'Liabilities': i['loan']!,
         'Eligible Amount': eligible,

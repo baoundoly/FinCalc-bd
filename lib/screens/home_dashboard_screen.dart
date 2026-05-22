@@ -58,11 +58,23 @@ class HomeDashboardScreen extends ConsumerWidget {
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 14, crossAxisSpacing: 14, childAspectRatio: 1),
             itemBuilder: (context, index) {
               if (index == modules.length) {
-                final module = modules.first.copyWith(id: 'history', title: 'History', subtitle: 'Saved calculations', icon: Icons.history);
+                final module = modules.first.copyWith(
+                  id: 'history',
+                  title: 'History',
+                  subtitle: 'Saved calculations',
+                  icon: Icons.history,
+                  color: const Color(0xFF334155),
+                );
                 return DashboardCard(module: module, child: const HistoryScreen());
               }
               if (index == modules.length + 1) {
-                final module = modules.first.copyWith(id: 'settings', title: 'Settings', subtitle: 'App preferences', icon: Icons.settings);
+                final module = modules.first.copyWith(
+                  id: 'settings',
+                  title: 'Settings',
+                  subtitle: 'App preferences',
+                  icon: Icons.settings,
+                  color: const Color(0xFF7C3AED),
+                );
                 return DashboardCard(module: module, child: const SettingsScreen());
               }
               final module = modules[index];
@@ -82,12 +94,12 @@ class HomeDashboardScreen extends ConsumerWidget {
 }
 
 extension on CalculatorModule {
-  CalculatorModule copyWith({String? id, String? title, String? subtitle, IconData? icon}) => CalculatorModule(
+  CalculatorModule copyWith({String? id, String? title, String? subtitle, IconData? icon, Color? color}) => CalculatorModule(
         id: id ?? this.id,
         title: title ?? this.title,
         subtitle: subtitle ?? this.subtitle,
         icon: icon ?? this.icon,
-        color: color,
+        color: color ?? this.color,
         historyBox: historyBox,
       );
 }
